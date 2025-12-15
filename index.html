@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitesquare - Web Design Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #5ab8d8;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            width: 200px;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            padding: 8px 20px;
+            background-color: #5ab8d8;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            padding: 0 50px;
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0;
+        }
+
+        nav a {
+            padding: 15px 0;
+            text-decoration: none;
+            color: #999;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s;
+        }
+
+        nav a.active {
+            color: white;
+            background-color: #5ab8d8;
+            padding: 15px 20px;
+            border-radius: 0;
+        }
+
+        nav a:hover {
+            color: #5ab8d8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #e8e8e8;
+            padding: 80px 50px;
+            text-align: left;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #777;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #999;
+            font-weight: 300;
+        }
+
+        /* Steps Section */
+        .steps {
+            display: flex;
+            gap: 20px;
+            padding: 40px 50px;
+            background-color: #fff;
+        }
+
+        .step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            background-color: #5ab8d8;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .step-number.dark {
+            background-color: #999;
+        }
+
+        .step-text {
+            font-size: 14px;
+            color: #5ab8d8;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .step-text.dark {
+            color: #999;
+        }
+
+        /* Content Sections */
+        .content-wrapper {
+            padding: 50px;
+            background-color: #fff;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: #5ab8d8;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background-color: #5ab8d8;
+            display: inline-block;
+        }
+
+        .section-title.dark::before {
+            background-color: #999;
+        }
+
+        .section-title.dark {
+            color: #999;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #5ab8d8;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* Teams Section */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .team-member {
+            background-color: #f0f0f0;
+            padding: 30px;
+            border-radius: 5px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #ddd;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .member-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .member-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* Support Section */
+        .support-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .support-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .support-item p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Clients Section */
+        .clients-section {
+            padding: 50px;
+            background-color: #fff;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 30px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .client-logo {
+            width: 100px;
+            height: 100px;
+            background-color: #ddd;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #666;
+            color: #fff;
+            padding: 40px 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        footer a:hover {
+            color: #5ab8d8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #555;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header, nav, .content-wrapper, footer {
+                padding: 20px;
+            }
+
+            .two-column, .teams-grid, .support-section, .clients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">□ whitesquare</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button>GO</button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="active">HOME</a>
+        <a href="#">ABOUT US</a>
+        <a href="#">SERVICES</a>
+        <a href="#">PARTNERS</a>
+        <a href="#">CUSTOMERS</a>
+        <a href="#">PROJECTS</a>
+        <a href="#">CAREERS</a>
+        <a href="#">CONTACT</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>FUSCE VITAE NIBH QUIS DIAM FERMENTUM</h1>
+        <p>Etiam adipiscing ultricies commodo</p>
+    </div>
+
+    <!-- Steps Section -->
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-text">Lorem ipsum dolor</div>
+        </div>
+        <div class="step">
+            <div class="step-number dark">2</div>
+            <div class="step-text dark">Ultricies pellentesque</div>
+        </div>
+        <div class="step">
+            <div class="step-number dark">3</div>
+            <div class="step-text dark">Aliquam ipsum</div>
+        </div>
+        <div class="step">
+            <div class="step-number dark">4</div>
+            <div class="step-text dark">Nullam sed mauris ut</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- About & CEO Quote -->
+        <div class="two-column">
+            <div class="column">
+                <h2 class="section-title">About Whitesquare</h2>
+                <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor. Vivamus et dui et neque accumsan varius et ut erat. Etnam augue arcu, convallis ac ultricies.</p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+            <div class="column">
+                <h2 class="section-title">A Word From Our CEO</h2>
+                <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor. Vivamus et dui et neque accumsan varius et ut erat. Etnam augue arcu, convallis ac ultricies.</p>
+                <p style="font-weight: bold; margin-top: 20px;">Yanie Naumoski, CEO</p>
+            </div>
+        </div>
+
+        <!-- Services & Teams -->
+        <div class="two-column">
+            <div class="column">
+                <h2 class="section-title">Services</h2>
+                <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor. Vivamus et dui et neque accumsan varius et ut erat. Etnam augue arcu, convallis ac ultricies.</p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+            <div class="column">
+                <h2 class="section-title dark">Our Teams</h2>
+                <div class="teams-grid">
+                    <div class="team-member">
+                        <div class="member-avatar"></div>
+                        <div class="member-info">
+                            <div class="member-name">LOREM IPSUM</div>
+                            <div class="member-text">In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla.</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar"></div>
+                        <div class="member-info">
+                            <div class="member-name">LOREM IPSUM</div>
+                            <div class="member-text">In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla.</div>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar"></div>
+                        <div class="member-info">
+                            <div class="member-name">LOREM IPSUM</div>
+                            <div class="member-text">In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Section -->
+        <div class="support-section">
+            <div class="support-item">
+                <h2 class="section-title">Support 24/7/365</h2>
+                <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor. Vivamus et dui et neque accumsan varius et ut erat. Etnam augue arcu, convallis ac ultricies.</p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clients Section -->
+    <div class="clients-section">
+        <h2 class="section-title">Our Clients</h2>
+        <div class="clients-grid">
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+            <div class="client-logo"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <h3>Twitter Feed</h3>
+            <p>23 Oct</p>
+            <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc.</p>
+        </div>
+        <div>
+            <h3>Sitemap</h3>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Partners</a>
+            <a href="#">Support</a>
+            <a href="#">Contact</a>
+        </div>
+        <div>
+            <h3>Social Networks</h3>
+            <div class="social-icons">
+                <div class="social-icon">f</div>
+                <div class="social-icon">t</div>
+                <div class="social-icon">g</div>
+                <div class="social-icon">in</div>
+                <div class="social-icon">y</div>
+                <div class="social-icon">vk</div>
+            </div>
+        </div>
+        <div>
+            <div class="footer-logo">□ whitesquare</div>
+            <div class="copyright">Copyright © 2012 whitesquare. A pcklab creation</div>
+        </div>
+    </footer>
+</body>
+</html>
